@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "SALIS AUTO",
+    "workshop": "SALIS AUTO - Riyadh"
+  },
+  "stages": {
+    "CHECKED_IN": "Checked In",
+    "INSPECTION": "Inspection",
+    "AWAITING_APPROVAL": "Awaiting Approval",
+    "IN_REPAIR": "In Repair",
+    "QUALITY_CHECK": "Quality Check",
+    "READY_FOR_DELIVERY": "Ready for Delivery"
+  },
+  "toolbar": {
+    "languageToggle": "العربية",
+    "digitsLabel": "Digits",
+    "digitsWestern": "123",
+    "digitsArabic": "123"
+  },
+  "list": {
+    "allStages": "All",
+    "searchPlaceholder": "Search by plate, job number or customer name",
+    "clearSearch": "Clear search",
+    "columns": {
+      "jobNumber": "Job #",
+      "plate": "Plate",
+      "car": "Car",
+      "customer": "Customer",
+      "stage": "Stage",
+      "technician": "Technician",
+      "total": "Total"
+    },
+    "empty": {
+      "title": "No job cards match",
+      "withSearch": "No results for your search. Try different words.",
+      "withoutSearch": "No job cards are in this stage right now.",
+      "clearFilters": "Clear filters"
+    },
+    "error": {
+      "title": "Could not load job cards",
+      "retry": "Retry"
+    },
+    "loading": "Loading job cards..."
+  },
+  "detail": {
+    "empty": "Select a job card to see details",
+    "plate": "Plate",
+    "car": "Car",
+    "customer": "Customer",
+    "phone": "Phone",
+    "technician": "Technician",
+    "workshop": "Workshop",
+    "timeline": "Stage timeline",
+    "lines": "Service lines",
+    "lineDescription": "Description",
+    "lineType": "Type",
+    "lineQty": "Qty",
+    "lineUnitPrice": "Unit price",
+    "lineTotal": "Total",
+    "typeLabour": "Labour",
+    "typePart": "Part",
+    "subtotal": "Subtotal",
+    "vat": "VAT 15%",
+    "total": "Total incl. VAT",
+    "advance": "Move to {{stage}}",
+    "advanceDisabled": "Job is ready for delivery",
+    "advanceError": "Could not move the job card",
+    "retry": "Retry",
+    "loading": "Loading details...",
+    "error": "Could not load details",
+    "closeDrawer": "Close"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "salis-auto",
+  "private": true,
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @salis-auto/web dev",
+    "dev:mobile": "pnpm --filter @salis-auto/mobile start",
+    "test": "pnpm --filter @salis-auto/shared test:run && pnpm --filter @salis-auto/web test:run",
+    "typecheck": "pnpm -r --filter @salis-auto/shared --filter @salis-auto/web typecheck",
+    "lint": "pnpm -r --filter @salis-auto/shared --filter @salis-auto/web lint",
+    "screenshots": "pnpm --filter @salis-auto/web screenshots"
+  },
+  "packageManager": "pnpm@10.28.0"
+}

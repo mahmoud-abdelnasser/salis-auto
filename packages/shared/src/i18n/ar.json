@@ -1,0 +1,73 @@
+{
+  "app": {
+    "name": "ساليس أوتو",
+    "workshop": "ساليس أوتو - الرياض"
+  },
+  "stages": {
+    "CHECKED_IN": "تم الاستلام",
+    "INSPECTION": "الفحص",
+    "AWAITING_APPROVAL": "بانتظار الموافقة",
+    "IN_REPAIR": "قيد الإصلاح",
+    "QUALITY_CHECK": "فحص الجودة",
+    "READY_FOR_DELIVERY": "جاهز للتسليم"
+  },
+  "toolbar": {
+    "languageToggle": "English",
+    "digitsLabel": "الأرقام",
+    "digitsWestern": "١٢٣",
+    "digitsArabic": "١٢٣"
+  },
+  "list": {
+    "allStages": "الكل",
+    "searchPlaceholder": "ابحث برقم اللوحة، رقم الطلب أو اسم العميل",
+    "clearSearch": "مسح البحث",
+    "columns": {
+      "jobNumber": "رقم الطلب",
+      "plate": "رقم اللوحة",
+      "car": "السيارة",
+      "customer": "العميل",
+      "stage": "الحالة",
+      "technician": "الفني",
+      "total": "الإجمالي"
+    },
+    "empty": {
+      "title": "لا توجد طلبات مطابقة",
+      "withSearch": "لا توجد نتائج لبحثك. جرّب كلمات أخرى.",
+      "withoutSearch": "لا توجد طلبات في هذه الحالة حالياً.",
+      "clearFilters": "إزالة الفلاتر"
+    },
+    "error": {
+      "title": "حدث خطأ في تحميل الطلبات",
+      "retry": "إعادة المحاولة"
+    },
+    "loading": "جارٍ تحميل الطلبات..."
+  },
+  "detail": {
+    "empty": "اختر طلباً لعرض التفاصيل",
+    "plate": "رقم اللوحة",
+    "car": "السيارة",
+    "customer": "العميل",
+    "phone": "الهاتف",
+    "technician": "الفني",
+    "workshop": "الورشة",
+    "timeline": "سجل الحالة",
+    "lines": "بنود الخدمة",
+    "lineDescription": "الوصف",
+    "lineType": "النوع",
+    "lineQty": "الكمية",
+    "lineUnitPrice": "سعر الوحدة",
+    "lineTotal": "الإجمالي",
+    "typeLabour": "عمالة",
+    "typePart": "قطعة",
+    "subtotal": "المجموع الفرعي",
+    "vat": "ضريبة القيمة المضافة ١٥٪",
+    "total": "الإجمالي شامل الضريبة",
+    "advance": "نقل إلى {{stage}}",
+    "advanceDisabled": "الطلب جاهز للتسليم",
+    "advanceError": "فشل نقل الطلب",
+    "retry": "إعادة المحاولة",
+    "loading": "جارٍ تحميل التفاصيل...",
+    "error": "حدث خطأ في تحميل التفاصيل",
+    "closeDrawer": "إغلاق"
+  }
+}
