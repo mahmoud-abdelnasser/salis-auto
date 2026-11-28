@@ -59,6 +59,21 @@ during testing. The fix landed upstream in Expo Go itself
 ([expo/expo#52012](https://github.com/expo/expo/pull/52012)) as: use
 `reloadAppAsync()` instead, which this app now does.
 
+**Why there's also a one-attempt guard:** in Expo Go, even `reloadAppAsync()`
+re-runs the JS bundle inside the same native process rather than truly
+restarting it, so `I18nManager.isRTL` can still read the pre-reload value
+immediately after reloading once for a given language — without a guard,
+the check above would never pass and the app would reload in an infinite
+loop (also hit during testing). `directionReload.ts` records, in
+AsyncStorage, the last language it already attempted a reload for, and
+skips if asked again for the same one. This means Expo Go gets exactly one
+reload attempt per language change; if the layout still looks wrong
+afterwards, fully closing and reopening Expo Go (a true native relaunch)
+is the only way to see it corrected from there. This is a real Expo Go
+limitation, not a bug in the guard — a standalone/dev-client build does not
+have this problem, since `Updates.reloadAsync()` performs a genuine native
+reload.
+
 ## Logical layout, not physical
 
 Styles use `paddingStart`/`paddingEnd`/`writingDirection`, never
