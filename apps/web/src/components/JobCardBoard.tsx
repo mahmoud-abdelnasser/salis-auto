@@ -24,7 +24,9 @@ export function JobCardBoard() {
 
   const query = useJobCards(debouncedSearch, stageFilter);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
-  const isNarrow = useMediaQuery("(max-width: 767px)");
+  // Side panel only at the 1440px desktop breakpoint (Tailwind `xl`, 1280px+);
+  // 768px tablet and narrower always get the drawer, per the PRD's layout spec.
+  const isNarrow = useMediaQuery("(max-width: 1279px)");
 
   function handleSearchChange(value: string) {
     setSearchDraft(value);
@@ -92,7 +94,7 @@ export function JobCardBoard() {
           )}
         </main>
 
-        <aside className="hidden w-[420px] shrink-0 overflow-auto border-s border-slate-200 bg-white md:block">
+        <aside className="hidden w-[420px] shrink-0 overflow-auto border-s border-slate-200 bg-white xl:block">
           {!isNarrow && (selectedCardId ? <DetailPanel cardId={selectedCardId} /> : <DetailPanelEmpty />)}
         </aside>
       </div>
