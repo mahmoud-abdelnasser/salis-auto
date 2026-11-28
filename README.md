@@ -111,6 +111,19 @@ See the PRD's "More-time ideas" (Storybook, Playwright E2E, virtualized list,
 URL-synced filters, real i18n pluralization, ZATCA-compliant per-line VAT
 rounding, a server-driven counts endpoint, offline cache on mobile).
 
+## Recording notes
+
+A short web recording should show, in order: default Arabic/RTL view, the
+language toggle (instant, no reload), a search (`العتيبي` or `4521`),
+selecting a stage chip (counts updating), opening the detail panel and the
+tablet drawer (768px), and an advance — once succeeding, and once forced to
+fail (retry until the ~10% random failure triggers, or temporarily lower
+`failureRate` in `packages/shared/src/mock/handlers-core.ts` for the take)
+to show the rollback + retry. A mobile recording (simulator or Expo Go)
+should show the tracker for the demo card, the quote approve/reject flow,
+pull-to-refresh, the dev card switcher, and the language toggle's reload
+(see `apps/mobile/README.md`).
+
 ## Call prep
 
 See `apps/mobile/README.md` for the prepared talking points on push
