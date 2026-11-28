@@ -9,6 +9,22 @@ import "@testing-library/jest-dom/vitest";
 // passes rather than waiting out the full timeout.
 configure({ asyncUtilTimeout: 5000 });
 
+// Node 22.12+ ships its own experimental native `localStorage` global, which
+// can shadow jsdom's working one for any code that references the bare
+// `localStorage` identifier instead of `window.localStorage` (app code is
+// pinned to `window.localStorage` explicitly — see store/uiStore.ts — but
+// this guards against any dependency that isn't). Node's version throws
+// without `--localstorage-file`, so force the bare global back to jsdom's.
+try {
+  Object.defineProperty(globalThis, "localStorage", {
+    value: window.localStorage,
+    configurable: true,
+    writable: true,
+  });
+} catch {
+  // Best-effort: some Node versions may not allow redefining this.
+}
+
 // jsdom does not implement matchMedia; the app uses it for the 768px drawer breakpoint.
 if (!window.matchMedia) {
   window.matchMedia = (query: string) => ({

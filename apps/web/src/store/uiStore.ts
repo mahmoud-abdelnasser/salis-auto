@@ -1,6 +1,13 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import type { Stage } from "@salis-auto/shared";
+
+// Explicitly `window.localStorage`, not the bare `localStorage` global zustand
+// defaults to: Node 22.12+ ships its own experimental native `localStorage`
+// global, which can shadow jsdom's working one in tests and break silently
+// (throws without `--localstorage-file`). Pinning to `window.localStorage`
+// guarantees we always get the DOM's storage, in tests and in the browser.
+const browserStorage = createJSONStorage(() => window.localStorage);
 
 export type Lang = "ar" | "en";
 export type Numerals = "latn" | "arab";
@@ -18,7 +25,7 @@ export const useLanguageStore = create<LanguageState>()(
       setLang: (lang) => set({ lang }),
       toggleLang: () => set({ lang: get().lang === "ar" ? "en" : "ar" }),
     }),
-    { name: "salis-auto-lang" },
+    { name: "salis-auto-lang", storage: browserStorage },
   ),
 );
 
@@ -35,7 +42,7 @@ export const useDigitsStore = create<DigitsState>()(
       setNumerals: (numerals) => set({ numerals }),
       toggleNumerals: () => set({ numerals: get().numerals === "latn" ? "arab" : "latn" }),
     }),
-    { name: "salis-auto-numerals" },
+    { name: "salis-auto-numerals", storage: browserStorage },
   ),
 );
 
