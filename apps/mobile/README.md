@@ -41,12 +41,23 @@ Changing direction (`I18nManager.forceRTL`) only takes effect after a reload.
 `src/directionReload.ts` encapsulates this: on a language toggle it persists
 the new language (AsyncStorage, via `mobileStore`), sets
 `I18nManager.allowRTL(true)` / `forceRTL(isArabic)`, and reloads
-(`DevSettings.reload()` in dev/Expo Go, `Updates.reloadAsync()` in a build).
-On next launch, `App.tsx` reads the persisted language and calls the same
-function, which is a no-op once `I18nManager.isRTL` already matches — so the
-correct direction is restored automatically after the forced reload. This is
-a real platform limitation, not hidden from the user: the recording shows
-the reload happening after the language toggle.
+(`reloadAppAsync()` from `expo` in dev/Expo Go, `Updates.reloadAsync()` in a
+build). On next launch, `App.tsx` reads the persisted language and calls the
+same function, which is a no-op once `I18nManager.isRTL` already matches —
+so the correct direction is restored automatically after the forced reload.
+This is a real platform limitation, not hidden from the user: the recording
+shows the reload happening after the language toggle.
+
+**Why `reloadAppAsync()` and not `DevSettings.reload()`:** since our default
+language is Arabic (RTL) while `I18nManager.isRTL` starts `false` on a fresh
+install, this reload fires automatically on the very first cold launch too.
+`DevSettings.reload()` triggers a confirmed Expo Go SDK 58 iOS bug
+([expo/expo#52146](https://github.com/expo/expo/issues/52146)) where the
+reload reuses the previous native `AppContext` and crashes with
+`Cannot find native module 'ExpoAsset'` — exactly the crash this app hit
+during testing. The fix landed upstream in Expo Go itself
+([expo/expo#52012](https://github.com/expo/expo/pull/52012)) as: use
+`reloadAppAsync()` instead, which this app now does.
 
 ## Logical layout, not physical
 
