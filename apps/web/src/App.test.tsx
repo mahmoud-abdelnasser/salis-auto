@@ -9,7 +9,7 @@ import { useBoardUiStore, useDigitsStore, useLanguageStore } from "./store/uiSto
 
 const server = createTestServer();
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
   server.resetHandlers();
   useLanguageStore.setState({ lang: "ar" });

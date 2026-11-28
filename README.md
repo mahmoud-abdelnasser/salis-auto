@@ -5,6 +5,11 @@ Bilingual (Arabic-first) job-card board for car-repair workshops, with a mobile
 
 ## Setup
 
+Requires **Node >=22.12.0** (MSW 3's own minimum — its request interception
+patches Node's `fetch`/`http` internals in ways that are not guaranteed
+compatible with other major Node versions; two majors either side of 22 is
+where it's actually been tested here).
+
 ```bash
 pnpm install
 pnpm dev          # web app + in-memory mock API, http://localhost:5173
@@ -92,6 +97,11 @@ this is what makes the sharing real.
   1440 (side panel), and `md:` starts at exactly 768px, which would have put
   the 768px tablet case on the side-panel side of the breakpoint instead of
   the drawer side the PRD describes for it.
+- MSW is pinned to its major version 3 (not 2, as originally scaffolded):
+  v2's request interception failed outright under Node 26 in testing (all
+  web tests hung waiting for data that never arrived), while v3 — which
+  explicitly requires Node ≥22.12.0 — works correctly there. If you hit
+  MSW-related test failures, check `node -v` first.
 - The mobile app calls the mock API core directly in-process
   (`createDirectApiClient`) rather than through `msw/native`, per the PRD's
   own suggested fallback — see `apps/mobile/README.md` for why.

@@ -10,7 +10,7 @@ import { useBoardUiStore, useDigitsStore, useLanguageStore } from "./store/uiSto
 const queuedRng = createQueuedRng(1); // default: never fail, unless a test queues a failure
 const server = createTestServer(queuedRng.rng);
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
   server.resetHandlers();
   server.store.reset();
