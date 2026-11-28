@@ -1,8 +1,12 @@
 # SALIS AUTO mobile — Track My Repair
 
-Expo + React Native + TypeScript (strict). Reuses `packages/shared` for
-domain types/schemas, money + date formatting, translation copy, stage
-constants, and the mock API's framework-free core.
+Expo SDK 58 (React Native 0.88, React 19.3) + TypeScript (strict). Reuses
+`packages/shared` for domain types/schemas, money + date formatting,
+translation copy, stage constants, and the mock API's framework-free core.
+
+New Architecture is on unconditionally — React Native removed the ability to
+opt out of it starting in 0.82, so there is no `newArchEnabled` flag in
+`app.json` to set.
 
 ## Running it
 
