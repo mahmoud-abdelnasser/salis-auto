@@ -4,6 +4,7 @@ import type { JobCard } from "@salis-auto/shared";
 import { computeTotals } from "@salis-auto/shared";
 import { useFormatters } from "../hooks/useFormatters";
 import { useLanguageStore } from "../store/uiStore";
+import { STAGE_BADGE_CLASSES } from "../stageColors";
 import { Bdi } from "./Bdi";
 
 interface Props {
@@ -60,7 +61,7 @@ function Row({
       </td>
       <td className="px-3 py-2">{customerName}</td>
       <td className="px-3 py-2">
-        <span className="rounded bg-accent/20 px-2 py-0.5 text-xs font-medium text-navy">
+        <span className={`rounded px-2 py-0.5 text-xs font-medium ${STAGE_BADGE_CLASSES[card.stage]}`}>
           {t(`stages.${card.stage}`)}
         </span>
       </td>

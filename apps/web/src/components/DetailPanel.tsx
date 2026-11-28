@@ -11,6 +11,7 @@ import { apiClient } from "../apiClient";
 import { useFormatters } from "../hooks/useFormatters";
 import { useLanguageStore } from "../store/uiStore";
 import { useAdvanceMutation } from "../hooks/useAdvanceMutation";
+import { STAGE_BADGE_CLASSES } from "../stageColors";
 import { Bdi } from "./Bdi";
 
 interface Props {
@@ -149,7 +150,7 @@ export function DetailPanel({ cardId }: Props) {
           <h2 className="text-lg font-semibold">
             <Bdi>{card.jobNumber}</Bdi>
           </h2>
-          <span className="rounded bg-accent/20 px-2 py-0.5 text-xs font-medium text-navy">
+          <span className={`rounded px-2 py-0.5 text-xs font-medium ${STAGE_BADGE_CLASSES[card.stage]}`}>
             {t(`stages.${card.stage}`)}
           </span>
         </div>
