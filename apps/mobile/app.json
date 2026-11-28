@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "SALIS AUTO - Track My Repair",
+    "slug": "salis-auto-mobile",
+    "scheme": "salisauto",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.salisauto.mobile"
+    },
+    "android": {
+      "package": "com.salisauto.mobile"
+    }
+  }
+}

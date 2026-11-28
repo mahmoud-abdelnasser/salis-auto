@@ -87,6 +87,14 @@ this is what makes the sharing real.
   (not a collapsed card row) — the same columns fit at 768px without
   horizontal scroll once the detail panel becomes a drawer instead of a
   fixed-width side column.
+- The side-panel/drawer switch happens at Tailwind's `xl` (1280px) breakpoint,
+  not `md` (768px): the PRD's own two reference widths are 768 (drawer) and
+  1440 (side panel), and `md:` starts at exactly 768px, which would have put
+  the 768px tablet case on the side-panel side of the breakpoint instead of
+  the drawer side the PRD describes for it.
+- The mobile app calls the mock API core directly in-process
+  (`createDirectApiClient`) rather than through `msw/native`, per the PRD's
+  own suggested fallback — see `apps/mobile/README.md` for why.
 
 ## AI tools used
 
@@ -105,7 +113,6 @@ rounding, a server-driven counts endpoint, offline cache on mobile).
 
 ## Call prep
 
-See `PRD.md` section 10 ("Interview prep") for the prepared talking points on
-push notifications, sharing code between web and mobile, and React Native vs.
-PWA for the customer-facing app — these are answered as part of the mobile
-app's README notes once Task 2 is built.
+See `apps/mobile/README.md` for the prepared talking points on push
+notifications, sharing code between web and mobile, and React Native vs. PWA
+for the customer-facing app (PRD section 10).

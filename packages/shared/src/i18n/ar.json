@@ -69,5 +69,27 @@
     "loading": "جارٍ تحميل التفاصيل...",
     "error": "حدث خطأ في تحميل التفاصيل",
     "closeDrawer": "إغلاق"
+  },
+  "mobile": {
+    "title": "تتبع الإصلاح",
+    "languageToggle": "English",
+    "devMenu": "قائمة التجربة",
+    "devMenuHint": "اختر طلباً لعرضه (لا يوجد تسجيل دخول)",
+    "pullToRefresh": "اسحب للتحديث",
+    "quote": {
+      "title": "عرض السعر",
+      "approve": "موافقة",
+      "reject": "رفض",
+      "rejectConfirmTitle": "تأكيد الرفض",
+      "rejectConfirmMessage": "هل أنت متأكد من رفض عرض السعر؟",
+      "rejectConfirmYes": "نعم، رفض",
+      "rejectConfirmCancel": "تراجع",
+      "rejectedNotice": "تم رفض عرض السعر. سيتواصل معك فريق الورشة.",
+      "error": "حدث خطأ أثناء إرسال القرار",
+      "retry": "إعادة المحاولة"
+    },
+    "error": "تعذر تحميل بيانات الطلب",
+    "retry": "إعادة المحاولة",
+    "loading": "جارٍ التحميل..."
   }
 }

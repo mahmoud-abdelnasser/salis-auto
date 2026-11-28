@@ -69,5 +69,27 @@
     "loading": "Loading details...",
     "error": "Could not load details",
     "closeDrawer": "Close"
+  },
+  "mobile": {
+    "title": "Track My Repair",
+    "languageToggle": "العربية",
+    "devMenu": "Demo menu",
+    "devMenuHint": "Pick a job card to view (there is no login)",
+    "pullToRefresh": "Pull to refresh",
+    "quote": {
+      "title": "Quote",
+      "approve": "Approve",
+      "reject": "Reject",
+      "rejectConfirmTitle": "Confirm rejection",
+      "rejectConfirmMessage": "Are you sure you want to reject this quote?",
+      "rejectConfirmYes": "Yes, reject",
+      "rejectConfirmCancel": "Cancel",
+      "rejectedNotice": "The quote was rejected. The workshop will contact you.",
+      "error": "Could not send your decision",
+      "retry": "Retry"
+    },
+    "error": "Could not load the job card",
+    "retry": "Retry",
+    "loading": "Loading..."
   }
 }

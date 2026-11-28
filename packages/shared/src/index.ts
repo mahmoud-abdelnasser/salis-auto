@@ -9,3 +9,4 @@ export * from "./api/queries";
 export * from "./mock/seed";
 export * from "./mock/store";
 export * from "./mock/handlers-core";
+export * from "./mock/directClient";
