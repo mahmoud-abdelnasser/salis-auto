@@ -90,6 +90,9 @@ importers:
         specifier: ^4.5.5
         version: 4.5.7(@types/react@18.3.32)(react@18.3.1)
     devDependencies:
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
       '@testing-library/jest-dom':
         specifier: ^6.5.0
         version: 6.10.0(@testing-library/dom@10.4.2)
@@ -143,7 +146,7 @@ importers:
         version: 5.4.21(@types/node@22.20.7)(terser@5.51.4)
       vitest:
         specifier: ^2.1.2
-        version: 2.1.9(@types/node@22.20.7)(jsdom@25.0.1)(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3))(terser@5.51.4)
+        version: 2.1.9(@types/node@22.20.7)(jsdom@25.0.1)(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3)(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4)))(terser@5.51.4)
 
   packages/shared:
     dependencies:
@@ -177,7 +180,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: ^2.1.2
-        version: 2.1.9(@types/node@22.20.7)(jsdom@25.0.1)(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3))(terser@5.51.4)
+        version: 2.1.9(@types/node@22.20.7)(jsdom@25.0.1)(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3)(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4)))(terser@5.51.4)
 
 packages:
 
@@ -7675,7 +7678,7 @@ snapshots:
       chai: 5.3.3
       tinyrainbow: 1.2.0
 
-  '@vitest/mocker@2.1.9(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3))(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4))':
+  '@vitest/mocker@2.1.9(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3)(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4)))(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4))':
     dependencies:
       '@vitest/spy': 2.1.9
       estree-walker: 3.0.3
@@ -11428,10 +11431,10 @@ snapshots:
       fsevents: 2.3.3
       terser: 5.51.4
 
-  vitest@2.1.9(@types/node@22.20.7)(jsdom@25.0.1)(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3))(terser@5.51.4):
+  vitest@2.1.9(@types/node@22.20.7)(jsdom@25.0.1)(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3)(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4)))(terser@5.51.4):
     dependencies:
       '@vitest/expect': 2.1.9
-      '@vitest/mocker': 2.1.9(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3))(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4))
+      '@vitest/mocker': 2.1.9(msw@3.0.8(@types/node@22.20.7)(graphql@16.15.0)(typescript@5.9.3)(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4)))(vite@5.4.21(@types/node@22.20.7)(terser@5.51.4))
       '@vitest/pretty-format': 2.1.9
       '@vitest/runner': 2.1.9
       '@vitest/snapshot': 2.1.9
